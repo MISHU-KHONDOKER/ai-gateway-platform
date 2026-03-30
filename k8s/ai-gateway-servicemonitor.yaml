@@ -1,0 +1,12 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ai-gateway
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: ai-gateway
+  endpoints:
+  - port: http
+    path: /metrics

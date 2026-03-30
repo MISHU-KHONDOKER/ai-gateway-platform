@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-gateway
+  template:
+    metadata:
+      labels:
+        app: ai-gateway
+    spec:
+      containers:
+      - name: ai-gateway
+        image: ai-gateway:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http                     # required for ServiceMonitor
+        env:
+        - name: MOCK_LLM_URL
+          value: "http://mock-llm-service:8080/v1/chat/completions"
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gemini-api-key
+              key: GEMINI_API_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-gateway-service
+spec:
+  selector:
+    app: ai-gateway
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+  type: NodePort
