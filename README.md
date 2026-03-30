@@ -20,7 +20,7 @@ A production‑ready AI gateway that routes requests to multiple LLM backends (m
 
 ## 🧠 Architecture
 
-![Architecture Diagram](Architecture.png)
+![Architecture Diagram](Architecture.PNG)
 
 ## 🛠️ Technologies Used
 
