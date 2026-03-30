@@ -19,31 +19,8 @@ A production‑ready AI gateway that routes requests to multiple LLM backends (m
 ---
 
 ## 🧠 Architecture
-┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
-│ Client │ ──▶ │ AI Gateway │ ──▶ │ Mock LLM │
-│ (curl / browser)│ │ (FastAPI) │ │ (local) │
-└─────────────────┘ └─────────────────┘ └─────────────────┘
-│
-▼
-┌─────────────────┐
-│ Gemini API │
-│ (real) │
-└─────────────────┘
-│
-▼
-┌─────────────────┐
-│ Prometheus │
-│ (metrics) │
-└─────────────────┘
-│
-▼
-┌─────────────────┐
-│ Grafana │
-│ (visualization) │
-└─────────────────┘
 
-
----
+![Architecture Diagram](Architecture.png)
 
 ## 🛠️ Technologies Used
 
